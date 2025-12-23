@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap');
+
+body {
+    background: radial-gradient(circle at center, #0b3d91 0%, #001233 100%);
+    min-height: 100vh;
+    margin: 0; padding: 0;
+    font-family: 'Nunito', sans-serif;
+    display: flex; justify-content: center; align-items: center; /* KUNCI CENTERING */
+    color: white; overflow-x: hidden; position: relative;
+    text-align: center;
+}
+
+.container {
+    width: 95%; /* Lebih lebar di HP */
+    max-width: 800px;
+    padding: 20px; 
+    position: relative; z-index: 10; 
+    padding-top: 60px; /* Biar gak ketabrak lampu */
+}
+
+/* KOTAK MISTERI RESPONSIF */
+.box-container { 
+    display: flex; justify-content: center; 
+    gap: 15px; flex-wrap: wrap; /* Agar turun ke bawah di HP */
+    margin-bottom: 20px;
+}
+.mystery-box { 
+    width: 100px; height: 100px; /* Ukuran default */
+    border-radius: 10px; position: relative; cursor: pointer; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4); animation: goyangBox 2s infinite; 
+    display: flex; justify-content: center; align-items: center; 
+}
+.merah { background-color: #c0392b; } .hijau { background-color: #27ae60; } .emas { background-color: #f39c12; } .biru { background-color: #3498db; }
+
+/* DEKORASI KOTAK (Pita & Tutup) - Copy dari kodemu */
+.pita-kado { position: absolute; width: 100%; height: 100%; top: 0; left: 0; }
+.pita-kado::before { content: ''; position: absolute; width: 20px; height: 100%; background: rgba(255,255,255,0.8); left: 50%; transform: translateX(-50%); }
+.pita-kado::after { content: ''; position: absolute; height: 20px; width: 100%; background: rgba(255,255,255,0.8); top: 50%; transform: translateY(-50%); }
+.tutup-box { position: absolute; top: -10px; width: 115%; height: 25px; background-color: inherit; filter: brightness(1.2); border-radius: 5px; box-shadow: 0 5px 5px rgba(0,0,0,0.2); z-index: 2; }
+.wadah { position: relative; z-index: 3; font-size: 2rem; color: rgba(255,255,255,0.9); text-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+.mystery-box:hover { transform: scale(1.1) !important; z-index: 10; }
+.mystery-box.terbuka { background-color: #636e72 !important; animation: none; cursor: default; transform: scale(0.9); }
+.mystery-box.terbuka .pita-kado { display: none; }
+.mystery-box.terbuka .wadah { font-size: 3rem; }
+
+/* MODAL & VOUCHER CSS */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 100; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+.modal-content { background: white; padding: 20px; border-radius: 20px; text-align: center; width: 320px; max-width: 85%; border: 4px solid #c0392b; animation: zoomIn 0.3s ease-out; }
+.foto-zonk { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+.zonk-title { color: #c0392b; font-family: 'Mountains of Christmas', cursive; font-size: 2rem; margin: 0; }
+.modal-content p { color: #2c3e50; font-weight: bold; font-size: 1.1rem; margin-bottom: 20px; }
+.modal-content button { background: #c0392b; color: white; border: none; padding: 10px 30px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-weight: bold; }
+
+.hidden { display: none !important; }
+#hadiah-asli { animation: munculNaik 1s ease-out; }
+.voucher-container { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
+.voucher { background: rgba(255, 255, 255, 0.9); color: #2c3e50; padding: 15px; border-radius: 15px; width: 140px; border: 4px solid #c0392b; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.3s; }
+.ikon-v { font-size: 1.8rem; color: #c0392b; margin-bottom: 5px; }
+.voucher h3 { font-size: 1rem; font-weight: 800; margin: 5px 0; }
+.voucher p { font-size: 0.8rem; margin-bottom: 10px; color: #7f8c8d; }
+.btn-klaim { background: #27ae60; border: none; padding: 8px 15px; color: white; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
+.btn-klaim.diklaim { background: #95a5a6; cursor: default; }
+
+#akses-galeri { margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 20px; animation: munculNaik 1s ease-out; }
+.btn-lanjut-foto { background: linear-gradient(to right, #0984e3, #00cec9); color: white; border: none; padding: 12px 30px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-weight: bold; }
+
+/* --- PERBAIKAN RESPONSIVE HP (Mobile) --- */
+@media (max-width: 600px) {
+    h1 { font-size: 1.8rem !important; } /* Judul lebih kecil di HP */
+    p { font-size: 0.95rem; }
+    .mystery-box { width: 75px; height: 75px; } /* Kotak dikecilkan */
+    .wadah { font-size: 1.5rem; }
+    .mystery-box.terbuka .wadah { font-size: 2rem; }
+    .voucher { width: 100%; margin-bottom: 10px; } /* Voucher jadi lebar penuh */
+    .container { padding-top: 70px; }
+}
+
+/* ANIMASI GLOBAL */
+@keyframes goyangBox { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(3deg); } 75% { transform: rotate(-3deg); } }
+@keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes munculNaik { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+.salju-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; opacity: 0.5; background-image: radial-gradient(4px 4px at 100px 50px, #fff, transparent), radial-gradient(6px 6px at 200px 150px, #fff, transparent); background-size: 550px 550px; animation: turunSalju 10s linear infinite; }
+@keyframes turunSalju { from { background-position: 0 0; } to { background-position: 0 550px; } }
+.lampu-natal { position: absolute; top: -15px; left: 0; width: 100%; text-align: center; white-space: nowrap; overflow: hidden; padding: 0; z-index: 5; margin: 0; pointer-events: none; }
+.lampu-natal li { position: relative; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin: 0 15px; list-style: none; animation: kelapKelip 1.5s infinite alternate; }
+.lampu-natal li::before { content: ""; position: absolute; top: -5px; left: -20px; width: 45px; height: 10px; border-bottom: 2px solid #555; border-radius: 50%; z-index: -1; }
+.lampu-natal li:nth-child(3n+1) { background: #e74c3c; box-shadow: 0 0 15px #e74c3c; }
+.lampu-natal li:nth-child(3n+2) { background: #f1c40f; box-shadow: 0 0 15px #f1c40f; animation-delay: 0.5s; }
+.lampu-natal li:nth-child(3n+3) { background: #2ecc71; box-shadow: 0 0 15px #2ecc71; animation-delay: 1s; }
+@keyframes kelapKelip { 0% { opacity: 0.3; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.2); } }

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Mystery Box 🎁</title>
+    <link rel="stylesheet" href="kado-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <audio autoplay loop id="musik">
+        <source src="musik/hatigembira.mp4" type="audio/mpeg">
+    </audio>
+
+    <ul class="lampu-natal">
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <div class="salju-bg"></div>
+
+    <div id="modal-zonk" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 class="zonk-title">ZONK! 🤪</h2>
+            <img id="img-zonk" src="" alt="Foto Zonk" class="foto-zonk">
+            <p id="text-zonk">Bukan ini wleee!</p>
+            <button onclick="tutupModal()">Coba Lagi</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 id="judul-utama">🎅 Pilih Kado Ulang Tahunmu 🎅</h1>
+        <p id="sub-judul">Posisi hadiah sudah diacak! Ayo tebak yang mana?</p>
+
+        <div class="box-container" id="box-container">
+            <div class="mystery-box merah"><div class="pita-kado"></div><div class="tutup-box"></div><div class="wadah"><i class="fas fa-tree"></i></div></div>
+            <div class="mystery-box hijau"><div class="pita-kado"></div><div class="tutup-box"></div><div class="wadah"><i class="fas fa-snowflake"></i></div></div>
+            <div class="mystery-box emas"><div class="pita-kado"></div><div class="tutup-box"></div><div class="wadah"><i class="fas fa-star"></i></div></div>
+            <div class="mystery-box biru"><div class="pita-kado"></div><div class="tutup-box"></div><div class="wadah"><i class="fas fa-bell"></i></div></div>
+        </div>
+
+        <div id="hadiah-asli" class="hidden">
+            <h2>🎄 HAPPY BIRTHDAY! 🎄</h2>
+            <p>Selamat! Kamu berhasil menemukan kado spesial ini:</p>
+            <div class="voucher-container">
+                <div class="voucher"><div class="ikon-v"><i class="fas fa-crown"></i></div><h3>Ticket "Cium"</h3><p>Nanti kalo ketemu aku cium (kalo diizinkan).</p><button class="btn-klaim" onmouseover="tombolKabur(this)" onclick="berhasilKlaim(this)">KLAIM</button></div>
+                <div class="voucher"><div class="ikon-v"><i class="fas fa-spa"></i></div><h3>PukPuk</h3><p>Berlaku kapan aja pas ketemu ya met.</p><button class="btn-klaim" onclick="berhasilKlaim(this)">KLAIM</button></div>
+                <div class="voucher"><div class="ikon-v"><i class="fas fa-spa"></i></div><h3>Peluk</h3><p>Berlaku kapan aja pas ketemu (kalo diizinkan).</p><button class="btn-klaim" onclick="berhasilKlaim(this)">KLAIM</button></div>
+                <div class="voucher"><div class="ikon-v"><i class="fas fa-spa"></i></div><h3>Misterius</h3><p>Kalo udah ketemu aku kasihya sederhana tapi aku rasa membuat hatimu senang mett!</p><button class="btn-klaim" onclick="berhasilKlaim(this)">KLAIM</button></div>
+                
+            </div>
+        </div>
+
+        <div id="akses-galeri" class="hidden">
+            <p class="teks-penutup">Hadiah sudah diamankan! Sekarang, ada satu hal lagi...</p>
+            <button class="btn-lanjut-foto" onclick="keHalamanFoto()">
+                Lihat Galeri Kenangan <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="kado-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Wish! ✨</title>
+    <link rel="stylesheet" href="kue-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <audio autoplay loop>
+        <source src="musik/none" type="audio/mpeg"> </audio>
+
+    <div class="container">
+        <h1 id="judul">Make a Wish! ✨</h1>
+        <p id="subjudul">Pejamkan mata, ucapkan harapanmu, lalu<br><b>klik apinya</b> untuk tiup lilin!</p>
+        
+        <div class="wrapper-kue">
+            <div class="kue">
+                <div class="lapisan-krim"></div><div class="toping-cherry"></div>
+                <div class="lilin">
+                    <div class="api" onclick="tiupLilin()"></div><div class="asap"></div>
+                </div>
+            </div>
+            <div class="piring"></div>
+        </div>
+
+        <div id="tombol-lanjut" class="hidden">
+            <p class="wish-text">semoga semua harapan yang ada dalam Doa-Mu satu persatu tergenapi ya! Maniss! 💖</p>
+            <button onclick="lanjutKado()">Birthday Wishes</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="kue-script.js"></script>
+</body>
+</html>

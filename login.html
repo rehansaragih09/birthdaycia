@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for You</title>
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="overlay-login">
+        <div class="login-box">
+            <h2>Shalom Maniskuu ❄️</h2>
+            <p>Masukkan nama panggilanmu untuk masukya :</p>
+            <input type="text" id="nama-user" placeholder="Nama Kamu...">
+            <button onclick="masukWebsite()">Masuk & Putar Musik 🎵</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <img src="img/23.jpeg" alt="Stiker Lucu" class="foto-lucu">
+            
+            <h1 id="sapaan">Hai, Jamet Desemberku! ❄️</h1>
+            
+            <p>Di tanggal 25 yang penuh damai ini dan di ulangtahunmu, ada kehangatan untukmu dariku si Jamett!</p>
+            <p class="kecil">(Seluruh musik ini buah pikiranku, Jgn Protes!! 🎵)</p>
+            
+            <button id="btn-buka">Ayoo tiup lilin mett 🎂</button>
+        </div>
+    </div>
+
+    <audio id="lagu" loop>
+        <source src="musik/waktuTuhan.mp4" type="audio/mpeg">
+    </audio>
+
+    <script src="login.js"></script>
+</body>
+</html>

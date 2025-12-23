@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;600&display=swap');
+
+body {
+    margin: 0; padding: 0;
+    /* Background Midnight Blue */
+    background: radial-gradient(circle at center, #0b3d91 0%, #001233 100%);
+    font-family: 'Nunito', sans-serif;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; overflow: hidden; position: relative;
+    color: white;
+}
+
+/* --- STYLE UNTUK LOGIN OVERLAY (BARU) --- */
+#overlay-login {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at center, #0b3d91 0%, #001233 100%);
+    z-index: 9999; /* Paling atas menutupi semuanya */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease-out; /* Efek memudar saat hilang */
+}
+
+.login-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    width: 90%;
+    max-width: 350px;
+}
+
+.login-box h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ffeaa7; margin-top: 0;
+}
+
+.login-box input {
+    width: 80%;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 50px;
+    border: none;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+}
+
+.login-box button {
+    background: #ff7675;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* --- STYLE LAMA (INDEX) --- */
+.container { text-align: center; position: relative; z-index: 10; width: 100%; }
+
+.card {
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    padding: 45px 30px; border-radius: 25px;
+    width: 400px; max-width: 85%; margin: auto;
+    animation: muncul 1.2s ease-out forwards; opacity: 0; transform: scale(0.8);
+}
+
+.foto-lucu {
+    width: 130px; height: 130px; object-fit: cover; border-radius: 50%;
+    margin-bottom: 20px; border: 4px solid #ff9fba;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    animation: ngambang 3s ease-in-out infinite;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: #ffeaa7; font-size: 30px; margin-top: 0; margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+p { color: #dfe6e9; line-height: 1.7; margin-bottom: 10px; }
+.kecil { font-size: 0.85rem; color: #ff7675; margin-bottom: 30px; font-weight: 600; }
+
+button {
+    background-color: #ff9fba; color: white; border: none; padding: 15px 35px;
+    font-size: 1rem; border-radius: 50px; cursor: pointer; font-weight: 700;
+    box-shadow: 0 10px 20px rgba(255, 159, 186, 0.4); transition: all 0.3s;
+    font-family: 'Nunito', sans-serif; letter-spacing: 1px; width: 100%; max-width: 280px;
+}
+button:hover { background-color: #ff8da1; transform: translateY(-3px); }
+
+@keyframes muncul { 0% { opacity: 0; transform: scale(0.8) translateY(30px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes ngambang { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }

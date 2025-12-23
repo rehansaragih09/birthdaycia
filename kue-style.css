@@ -1,0 +1,43 @@
+body {
+    background: radial-gradient(circle at center, #0b3d91 0%, #001233 100%);
+    margin: 0; padding: 0; display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; font-family: 'Nunito', sans-serif; overflow: hidden; text-align: center;
+    color: white;
+}
+/* ... (SISA CSS KUE TETAP SAMA SEPERTI KODEMU SEBELUMNYA) ... */
+/* Pastikan copy paste CSS kue sebelumnya ke sini, tidak ada yang berubah selain background */
+.wrapper-kue { position: relative; width: 250px; height: 200px; margin: 0 auto; margin-bottom: 30px; animation: ngambang 3s ease-in-out infinite; }
+/* ... dst ... */
+
+/* CSS Art Kue (Tidak berubah, hanya copy paste) */
+.wrapper-kue { position: relative; width: 250px; height: 200px; margin: 0 auto; margin-bottom: 30px; animation: ngambang 3s ease-in-out infinite; }
+.kue { position: absolute; width: 200px; height: 100px; background-color: #ff9fba; bottom: 30px; left: 25px; border-radius: 15px 15px 10px 10px; box-shadow: inset -10px 0px 10px rgba(0,0,0,0.05); z-index: 2; }
+.lapisan-krim { position: absolute; top: 0; left: 0; width: 100%; height: 30px; background-color: #fff; border-radius: 15px 15px 0 0; z-index: 3; }
+.lapisan-krim::after { content: ''; position: absolute; background-color: #fff; width: 30px; height: 20px; border-radius: 0 0 50px 50px; top: 25px; left: 20px; box-shadow: 40px 5px 0 #fff, 90px 2px 0 #fff, 130px 8px 0 #fff; }
+.toping-cherry { position: absolute; width: 25px; height: 25px; background-color: #d63031; border-radius: 50%; top: -15px; left: 50%; transform: translateX(-50%); z-index: 4; box-shadow: inset -2px -2px 5px rgba(0,0,0,0.2); }
+.lilin { position: absolute; width: 10px; height: 45px; background: repeating-linear-gradient(45deg, #fff, #fff 5px, #74b9ff 5px, #74b9ff 10px); top: -55px; left: 50%; transform: translateX(-50%); z-index: 3; border-radius: 2px; }
+.api { position: absolute; width: 16px; height: 30px; background-color: #ff9f43; border-radius: 50% 50% 20% 20%; top: -30px; left: 50%; transform: translateX(-50%); z-index: 4; box-shadow: 0 0 10px #feca57, 0 0 20px #ff9f43; animation: goyangApi 1s infinite alternate; cursor: pointer; transition: transform 0.2s; }
+.api:hover { transform: translateX(-50%) scale(1.2); }
+.asap { position: absolute; width: 8px; height: 20px; background: rgba(255, 255, 255, 0.6); top: -30px; left: 50%; transform: translateX(-50%); border-radius: 50%; filter: blur(4px); opacity: 0; }
+.asap-naik { animation: asapAnimasi 2s forwards; }
+.piring { position: absolute; width: 240px; height: 15px; background-color: #dfe6e9; border-radius: 10px; bottom: 15px; left: 5px; z-index: 1; box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+
+.hidden { display: none; opacity: 0; }
+.tampil { display: block; animation: munculTombol 1s forwards; }
+.wish-text { font-size: 1.2rem; color: #fff; margin-bottom: 15px; }
+button { background-color: #ff7675; color: white; border: none; padding: 15px 30px; font-size: 1.1rem; border-radius: 50px; cursor: pointer; font-family: 'Fredoka One', cursive; box-shadow: 0 8px 15px rgba(255, 118, 117, 0.4); transition: transform 0.2s; }
+button:hover { transform: scale(1.05); background-color: #d63031; }
+
+@keyframes ngambang { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes goyangApi { 0% { transform: translateX(-50%) skewX(2deg); } 100% { transform: translateX(-50%) skewX(-2deg); } }
+@keyframes asapAnimasi { 0% { opacity: 0.8; transform: translateX(-50%) translateY(0); } 100% { opacity: 0; transform: translateX(-50%) translateY(-60px) scale(2); } }
+@keyframes munculTombol { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+
+/* Animasi Balon & Joget */
+.balon { position: absolute; bottom: -100px; width: 30px; height: 40px; background-color: red; border-radius: 50%; z-index: 5; animation: naikTerbang linear forwards; }
+.balon::before { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 2px; height: 10px; background-color: rgba(255,255,255,0.7); }
+@keyframes naikTerbang { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; } }
+.teks-joget { animation: jogetAsik 0.5s infinite alternate; color: #ffeaa7 !important; }
+@keyframes jogetAsik { 0% { transform: rotate(-5deg) scale(1); } 100% { transform: rotate(5deg) scale(1.1); } }
+.kue-lompat { animation: lompatSenang 0.8s infinite; }
+@keyframes lompatSenang { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }

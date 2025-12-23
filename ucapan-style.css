@@ -1,0 +1,268 @@
+/* Import Font */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@400;700;800&display=swap');
+
+body {
+    /* --- PERUBAHAN UTAMA: BACKGROUND BIRU MALAM --- */
+    /* Radial Gradient: Tengah Biru Safir, Pinggir Gelap */
+    background: radial-gradient(circle at center, #0b3d91 0%, #001233 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    color: white;
+    position: relative;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding-top: 60px;
+}
+
+/* --- LAMPU GANTUNG (Warna Mewah: Emas, Biru Es, Putih) --- */
+.lampu-natal {
+    position: absolute;
+    top: -15px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 0;
+    z-index: 5;
+    margin: 0;
+    pointer-events: none;
+}
+
+.lampu-natal li {
+    position: relative;
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 15px;
+    list-style: none;
+    animation: kelapKelip 1.5s infinite alternate;
+}
+
+/* Tali lampu */
+.lampu-natal li::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -20px;
+    width: 45px;
+    height: 10px;
+    border-bottom: 2px solid #555; /* Tali gelap biar samar */
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* Warna Lampu Glowing di Background Gelap */
+.lampu-natal li:nth-child(3n+1) { background: #00d2d3; box-shadow: 0 0 15px #00d2d3; animation-delay: 0s; } /* Cyan Neon */
+.lampu-natal li:nth-child(3n+2) { background: #feca57; box-shadow: 0 0 15px #feca57; animation-delay: 0.5s; } /* Gold */
+.lampu-natal li:nth-child(3n+3) { background: #ffffff; box-shadow: 0 0 15px #ffffff; animation-delay: 1s; } /* Putih */
+
+@keyframes kelapKelip {
+    0% { opacity: 0.3; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* --- POLAROID --- */
+.polaroid-wrapper {
+    margin-bottom: 40px;
+    animation: turunPelan 1.5s ease-out;
+    position: relative;
+    display: inline-block;
+}
+
+.polaroid {
+    background: #fdfdfd;
+    padding: 15px 15px 55px 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6); /* Bayangan lebih gelap */
+    transform: rotate(-2deg);
+    position: relative;
+}
+
+.polaroid img {
+    width: 260px;
+    height: 320px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+/* Pita Sudut Merah Gelap (Elegan) */
+.pita-sudut {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: #c0392b; 
+    border-radius: 50%;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.4);
+    z-index: 20;
+}
+.pita-sudut::before, .pita-sudut::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    width: 20px;
+    height: 25px;
+    background: #c0392b;
+    z-index: -1;
+}
+.pita-sudut::before { left: -5px; transform: rotate(25deg); }
+.pita-sudut::after { right: -5px; transform: rotate(-25deg); }
+
+.caption {
+    color: #0b3d91; /* Biru Tua */
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* --- SURAT CINTA (DARK GLASSMORPHISM) --- */
+.surat-cinta {
+    /* Kaca Gelap Transparan */
+    background: rgba(10, 25, 60, 0.6); 
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(100, 200, 255, 0.2); /* Border Biru Muda Tipis */
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: left;
+    animation: munculNaik 1.5s ease-out 0.5s forwards;
+    opacity: 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1.typing-effect {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #ffeaa7; /* Emas */
+    margin-top: 0;
+    border-bottom: 2px solid #48dbfb; /* Garis Bawah Cyan */
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.isi-pesan p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #ecf0f1; /* Putih Abu */
+    margin-bottom: 15px;
+}
+
+.garis-pemisah {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #ffeaa7, transparent);
+    margin: 30px 0;
+    opacity: 0.6;
+}
+
+h3 {
+    font-family: 'Playfair Display', serif;
+    color: #48dbfb; /* Cyan Terang */
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(72, 219, 251, 0.4);
+}
+
+.list-harapan {
+    list-style: none;
+    padding: 0;
+}
+
+.list-harapan li {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    color: #ffeaa7; /* Teks Emas */
+}
+
+.list-harapan li i {
+    color: #ff9f43; /* Ikon Oranye/Emas */
+    margin-right: 15px;
+    font-size: 1.2rem;
+}
+
+/* --- TOMBOL GLOWING BLUE --- */
+.btn-lanjut {
+    display: block;
+    width: 100%;
+    /* Gradien Biru Neon */
+    background: linear-gradient(to right, #0984e3, #00cec9);
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    margin-top: 30px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    transition: all 0.3s;
+    box-shadow: 0 0 15px rgba(9, 132, 227, 0.5); /* Efek Glowing */
+}
+
+.btn-lanjut:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 206, 201, 0.7);
+    background: linear-gradient(to right, #00cec9, #0984e3);
+}
+
+/* --- ANIMASI SALJU --- */
+.salju-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(3px 3px at 100px 50px, #fff, transparent), 
+        radial-gradient(4px 4px at 200px 150px, #fff, transparent), 
+        radial-gradient(2px 2px at 300px 250px, #fff, transparent), 
+        radial-gradient(3px 3px at 400px 350px, #fff, transparent);
+    background-size: 550px 550px;
+    animation: turunSalju 12s linear infinite;
+    z-index: 1;
+    opacity: 0.5;
+}
+
+@keyframes turunSalju {
+    from { background-position: 0 0; }
+    to { background-position: 0 550px; }
+}
+
+@keyframes turunPelan {
+    from { transform: translateY(-50px) rotate(-5deg); opacity: 0; }
+    to { transform: translateY(0) rotate(-2deg); opacity: 1; }
+}
+
+@keyframes munculNaik {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container { padding-top: 80px; }
+    .lampu-natal li { margin: 0 8px; width: 10px; height: 10px; }
+    .polaroid img { width: 220px; height: 280px; }
+    h1.typing-effect { font-size: 1.6rem; }
+    .surat-cinta { padding: 30px 20px; }
+}
